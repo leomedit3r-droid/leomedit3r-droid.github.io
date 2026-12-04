@@ -4,6 +4,7 @@ const sections=d.nav.map(x=>x[0]);const slugs=d.projects.filter(x=>x[0]!=='art/p
 const routes=['','en','ja'].flatMap(lang=>[...sections,...slugs].map(s=>'/'+[lang,s].filter(Boolean).join('/')+([lang,s].filter(Boolean).length?'/':'')));
 routes.push('/writing/abyss/appendix/','/en/writing/abyss/appendix/','/ja/writing/abyss/appendix/');
 routes.push('/persona-distill/');
+routes.push(...require('./museum-bridge.cjs').routes.flatMap(s=>['','en/','ja/'].map(l=>'/'+l+s+'/')));
 const failures=[];let links=0;for(const r of routes){const f=path.join('.','.'+r,'index.html');if(!fs.existsSync(f)){failures.push('Missing route '+r);continue}const html=fs.readFileSync(f,'utf8');if(r!=='/persona-distill/'&&!/<div class="footer-support">[^]*?href="\/persona-distill\/#support"[^]*?<\/div><\/footer>/.test(html))failures.push('Missing footer sponsor '+r);for(const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)){const url=m[1].split('#')[0].split('?')[0];if(!url)continue;const p='.'+url+(url.endsWith('/')?'index.html':'');if(!fs.existsSync(p))failures.push(r+' -> '+url);links++}}
 const old=fs.readFileSync('persona-distill/index.html','utf8');for(const share of ['IFpaIqlL','NFpnIqT4','3FpWIqnX','0FpNIrvZ','6FpDIrgS'])if(!old.includes(share))failures.push('Missing ChatGLM share '+share);
 const shareCount=(old.match(/href="https:\/\/chatglm\.cn\/share\//g)||[]).length;if(shareCount!==5)failures.push('Expected five ChatGLM share links, found '+shareCount);

@@ -2,6 +2,7 @@ const fs=require('fs'),path=require('path');
 const base=JSON.parse(fs.readFileSync('data/museum.json','utf8')),ed=JSON.parse(fs.readFileSync('data/museum-editorial.json','utf8'));
 const d={...base,projects:[...base.projects,...ed.projects],nav:[...base.nav,...ed.sections]};
 const qm=require('./museum-qingming.cjs');
+const bridge=require('./museum-bridge.cjs');
 const langs=['zh-CN','en','ja'],prefix=['','/en','/ja'],T=(i,a,b,c)=>[a,b,c][i],u=(i,s='')=>prefix[i]+'/'+(s?s+'/':'');
 const w=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s)};
 const h=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -42,7 +43,7 @@ const storyReading=(i,p)=>{
  const toc=chapters.length>1?'<nav class="story-toc" aria-label="'+T(i,'章节目录','Contents','目次')+'">'+(friction?volumeToc:'<strong>'+T(i,'目录','Contents','目次')+'</strong>'+tocLinks(chapters))+'</nav>':'';
  return section(T(i,'中文原文 · 全文阅读','Full text · Chinese original','中国語原文・全文'),'<div class="story-intro"><p>'+(friction?T(i,'作者：刘乐平。三卷四十章，中文全文。作品为虚构小说。','By Liu Leping. Three volumes, forty chapters, in the original Chinese. A work of fiction.','劉楽平著。全三巻四十章の中国語原文。本作はフィクションです。'):T(i,'作者：刘乐平。保留完整原稿，正文与附录分卷阅读；原始 Markdown 可下载。','By Liu Leping. Read the original Chinese text in full, including separate appendices.','劉楽平著。中国語原文と付録をそれぞれ全文掲載。'))+'</p><p><a class="cta" href="'+('/'+storySources[p[0]].replace(/\.md$/,'.txt'))+'" download="'+p[0].split('/').slice(1).join('-')+'.md">'+T(i,'下载原始 Markdown','Download original Markdown','元のMarkdownをダウンロード')+'</a></p></div>'+toc+'<article class="story-reader" lang="zh-CN">'+storyMarkup(source,friction)+'</article>','','story-section');
 };
-const label=(i,p)=>storySources[p[0]]?T(i,'全文 / 中文原文','Full Chinese text','中国語全文'):p[0]==='writing/fengchu'?T(i,'完稿 / 公开阅读','Completed / Public edition','完稿・公開版'):T(i,'开发 / 创作档案','Development archive','開発・制作記録');
+const label=(i,p)=>(storySources[p[0]]||p[0]==='writing/bridge')?T(i,'全文 / 中文原文','Full Chinese text','中国語全文'):p[0]==='writing/fengchu'?T(i,'完稿 / 公开阅读','Completed / Public edition','完稿・公開版'):T(i,'开发 / 创作档案','Development archive','開発・制作記録');
 const intro=(i)=>T(i,'知识是工具，现实是标尺，自由是目的。','Knowledge is a tool. Reality is the test. Freedom is the aim.','知識は道具。現実は尺度。自由は目的。');
 const heading=(i)=>T(i,'真理不需要加冕，创造不需要许可。','Truth needs no crown. Creation needs no permission.','真理に戴冠は要らない。創造に許可は要らない。');
 const nav=(i,s)=>'<header class="masthead"><a class="brand" href="'+u(i)+'">ROBINLEO <small> / ATLAS</small></a><nav aria-label="'+T(i,'主导航','Main navigation','メインナビ')+'">'+['games','art','lab','writing','thoughts','method','about'].map(n=>'<a '+(s===n||s.startsWith(n+'/')?'aria-current="page" ':'')+'href="'+u(i,n)+'">'+title(i,n)+'</a>').join('')+'</nav><div class="switch"><a href="'+u(i,'projects')+'" aria-label="'+T(i,'搜索作品','Find works','作品検索')+'">⌕</a><a hreflang="zh-CN" href="'+u(0,s)+'">中</a><a hreflang="en" href="'+u(1,s)+'">EN</a><a hreflang="ja" href="'+u(2,s)+'">日</a><button id="theme" aria-label="'+T(i,'切换主题','Toggle theme','テーマ切替')+'">◐</button></div></header>';
@@ -69,6 +70,10 @@ const featured='<div class="feature"><a class="feature-image" href="'+u(i,'games
 write(i,'',heading(i),home+directory+manifesto+section(T(i,'正在创造的世界','Worlds in the making','制作中の世界'),featured+grid(i,[d.projects[1],d.projects.find(p=>p[0]==='writing/bridge')]),link(i,'games',title(i,'games')))+section(T(i,'视觉档案','Visual archive','映像アーカイブ'),qm.feature(i,u(i,'art/qingming'))+gallery(i,false)+catFeature(i),link(i,'gallery',title(i,'gallery')))+section(T(i,'思想短句','Ideas in a line','思想の一行'),'<div class="quote-grid">'+[ed.quotes[20],ed.quotes[22],ed.quotes[23]].map((q,j)=>quote(i,q,j)).join('')+'</div>',link(i,'thoughts',title(i,'thoughts')))+section(T(i,'工作室近况','Studio updates','制作の近況'),timeline(i,3),link(i,'journal',title(i,'journal')))+section(T(i,'更多创作','More creations','その他の作品'),grid(i,d.projects.filter(p=>['lab/worldforge','art/persona','apps/attention','writing/human'].includes(p[0]))),link(i,'projects',title(i,'projects'))));
 for(const c of ['games','art','lab','writing','apps'])write(i,c,title(i,c),top(i,c,title(i,c),routeDesc[c][i])+section(T(i,'精选作品','Selected works','厳選作品'),grid(i,d.projects.filter(p=>p[0].startsWith(c+'/'))),link(i,'projects',title(i,'projects'))));
 for(const p of d.projects.filter(p=>p[0]!=='art/persona')){
+if(p[0]==='writing/bridge'){
+ bridge.publish(i,p,{write,top,section,get,desc,link,title,u,T,h,storyMarkup});
+ continue;
+}
 if(storySources[p[0]]){write(i,p[0],get(i,p),top(i,p[0],get(i,p),desc(i,p))+storyReading(i,p)+(p[0]==='writing/abyss'?section(T(i,'附录','Appendices','付録'),'<p>'+T(i,'另有七篇延伸故事，独立保留原文。','Seven companion stories in the complete Chinese original.','全七編の付録を原文で公開。')+'</p>'+link(i,'writing/abyss/appendix',T(i,'阅读附录','Read appendices','付録を読む'))):'')+section(T(i,'继续探索','Keep exploring','さらに探索'),link(i,'writing',title(i,'writing'))));continue;}
 if(p[0]==='art/qingming'){write(i,p[0],get(i,p),qm.render(i)+section(T(i,'继续探索','Keep exploring','さらに探索'),link(i,'art',title(i,'art'))+' '+link(i,'gallery',title(i,'gallery'))));continue;}
 const det=ed.details[p[0]]||[[desc(0,p),desc(1,p),desc(2,p)],[T(0,'作品方向','Scope','方向'),T(1,'作品方向','Scope','方向'),T(2,'作品方向','Scope','方向')],[desc(0,p),desc(1,p),desc(2,p)]];
