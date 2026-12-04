@@ -53,7 +53,7 @@
                          "体素战略与城市经营。真实资源、运输、生产与交付构成世界的规则。",
                          "Voxel strategy and city building, with resource, transport, production and delivery systems.",
                          "ボクセル戦略・都市経営。資源・輸送・生産・納品が世界のルールを形作る。",
-                         "ref5.webp"
+                         "cr-astronomy-tower.webp"
                      ],
         ["writing/friction", "摩擦力", "Friction", "摩擦力", "刘乐平著。三卷四十章的心理悬疑小说，从一扇打不开的家门，写到一个人怎样重新掌握自己的选择。", "A forty-chapter novel by Liu Leping. A door that won't open sets in motion a story about taking back the right to choose.", "劉楽平著、全三巻四十章の心理サスペンス。開けられない家の扉から、自ら選ぶ権利を取り戻す物語が始まる。", ""],
                      [
@@ -146,41 +146,35 @@
                    ]
                ],
     "media":  [
-                  [
-                      "ref5.webp",
-                      "Ref5 · 水深与物理",
-                      "Ref5 · depth and physics",
-                      "Ref5・水深と物理"
-                  ],
-                  [
-                      "ref3.webp",
-                      "Ref3 · 金色反射",
-                      "Ref3 · golden reflections",
-                      "Ref3・金色の反射"
-                  ],
-                  [
-                      "caustics.webp",
-                      "B12 · 水面焦散",
-                      "B12 · water caustics",
-                      "B12・水面コースティクス"
-                  ],
-                  [
-                      "ref1.webp",
-                      "Ref1 · 天窗折射",
-                      "Ref1 · skylight refraction",
-                      "Ref1・天窓の屈折"
-                  ],
-                  [
-                      "ref2.webp",
-                      "Ref2 · 宽池反射",
-                      "Ref2 · wide pool reflections",
-                      "Ref2・広い水面の反射"
-                  ],
-                  [
-                      "ref4.webp",
-                      "Ref4 · 水下阶梯",
-                      "Ref4 · submerged steps",
-                      "Ref4・水中階段"
-                  ]
-              ]
+    [
+        "cr-astronomy-tower.webp",
+        "霍格沃茨 · 天文塔观景台",
+        "Hogwarts · Astronomy Tower terrace",
+        "ホグワーツ・天文塔の展望デッキ"
+    ],
+    [
+        "cr-great-hall.webp",
+        "霍格沃茨 · 大礼堂内景",
+        "Hogwarts · Great Hall interior",
+        "ホグワーツ・大広間"
+    ],
+    [
+        "cr-earth-asia-pacific.webp",
+        "地球俯瞰 · 亚太视角",
+        "Earth from orbit · Asia-Pacific",
+        "地球俯瞰・アジア太平洋"
+    ],
+    [
+        "cr-water-caustics.webp",
+        "家园岛 · 浅水焦散",
+        "Home Island · Shallow-water caustics",
+        "ホーム島・浅瀬のコースティクス"
+    ],
+    [
+        "cr-water-ripples.webp",
+        "水面实验 · 入水波纹",
+        "Water study · Impact ripples",
+        "水面の実験・着水の波紋"
+    ]
+]
 }
