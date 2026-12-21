@@ -25,6 +25,6 @@ function publish(i,p,{write,top,section,get,desc,link,title,u,T,h,storyMarkup}) 
  }
  const ending=show('ending').replace(/^\ufeff/,''), nl=ending.indexOf('\n');
  if(nl<1||!ending.startsWith('# 真结局附录'))throw Error('Invalid Bridge ending');
- write(i,routes[6],book+' · '+end,top(i,routes[6],end,spoiler)+reading(download('ending'),'<h2>'+h(ending.slice(2,nl))+'</h2>'+storyMarkup(ending.slice(nl)))+section(T(i,'全书目录','Book contents','全巻目次'),back()));
+ write(i,routes[6],book+' · '+end,top(i,routes[6],end,spoiler)+reading(download('ending'),'<h2>'+h(ending.slice(2,nl))+'</h2>'+storyMarkup(ending.slice(nl).replace(/^#{1,6}[ \t]*$/gm,'')))+section(T(i,'全书目录','Book contents','全巻目次'),back()));
 }
 module.exports={publish,routes};
