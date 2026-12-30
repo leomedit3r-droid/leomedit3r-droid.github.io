@@ -4,8 +4,8 @@
 - GitHub Pages / Jekyll static site; run `node museum-build.cjs` and `node museum-validate.cjs` before committing.
 - Main content: `data/museum.json` and `data/museum-editorial.json`. Three language editions are generated and committed.
 - `museum-qingming.cjs` defines the Qingming screening room and the exact 27-clip catalog. The JavaScript uses one video player with explicit user-controlled playback.
-- The original Persona Distill exhibit remains at `/persona-distill/`; legacy root anchors redirect there. Its five remaining ChatGLM share links are retained; obsolete DeepSeek share links have been removed. The original sponsor section and QR image are unchanged.
-- Each generated page ends with a voluntary sponsorship link to `/persona-distill/#support`. No additional payment flow or payment processor is introduced.
+- The Persona Distill exhibit (`/persona-distill/`) has been taken down while unfinished.
+- Voluntary sponsorship and the Alipay QR image (`assets/characters/alipay-qr.jpg`) are hosted on `/about/#support` (and `/en/about/#support`, `/ja/about/#support`). Each generated page ends with a voluntary sponsorship link there; no additional payment flow or payment processor is introduced.
 
 ## Content and publication boundaries
 - Public content: selected original/approved work, curated notebook excerpts (labeled as quotations or distilled ideas), and owner-approved Qingming exhibition footage.

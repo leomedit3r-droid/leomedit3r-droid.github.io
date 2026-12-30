@@ -22,14 +22,6 @@ jobs:
           # Validate generated routes and assets; checked-in public HTML is updated separately.
           # Generator preview differences are reported for review, not treated as missing pages.
           git diff --stat
-      - name: Check legacy assets
+      - name: Check shared assets
         run: |
-          test -s persona-distill/index.html
-          test -s assets/site.css
-          test -s assets/site.js
-          test -s assets/characters/suoming.webp
-          test -s assets/characters/xilian.webp
           test -s assets/characters/alipay-qr.jpg
-          test -s assets/characters/sanyueqi.png
-          test -s assets/characters/changyeyue.svg
-          test -s assets/characters/aimisi.svg

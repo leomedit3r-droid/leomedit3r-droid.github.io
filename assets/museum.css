@@ -53,3 +53,14 @@
 .story-reader li{margin-bottom:.5em}
 .story-reader hr{border:0;border-top:1px solid var(--line);margin:2.8em auto;max-width:55%}
 @media(max-width:600px){.story-toc{padding:16px}.story-reader{line-height:1.9}.story-reader blockquote{padding-left:14px}}
+
+/* About page voluntary sponsorship */
+.support-section{scroll-margin-top:88px}
+.support-card{display:grid;grid-template-columns:1.35fr minmax(220px,300px);gap:clamp(24px,4vw,56px);align-items:center;background:var(--panel);border:1px solid var(--line);padding:clamp(24px,4vw,48px);margin-top:24px}
+.support-copy h3{font-family:var(--display);font-size:clamp(26px,3.5vw,42px);line-height:1.25;margin:10px 0 16px}
+.support-copy p{font-size:17px;color:var(--muted);max-width:640px;margin:0 0 14px}
+.support-copy .support-hint{font-size:14px;margin-bottom:0}
+.support-qr{margin:0;background:var(--bg);border:1px solid var(--line);padding:14px;text-align:center}
+.support-qr img{width:100%;max-width:260px;height:auto;margin:0 auto;display:block;border-radius:4px}
+.support-qr figcaption{padding:10px 0 0;font-size:13px;color:var(--muted)}
+@media(max-width:800px){.support-card{grid-template-columns:1fr}.support-qr{max-width:280px}}
